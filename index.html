@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>易经求卦小工具</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/phaser@latest/dist/phaser.min.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-stage">
+        <div id="game"></div>
+        <div class="hud-card">
+          <div id="ritual-tip" class="ritual-tip">
+            <div class="ritual-title">起卦前小仪式</div>
+            <div class="ritual-text">
+              1) 先静心 30 秒，深呼吸，专注一个问题。<br />
+              2) 问题尽量具体、单一，例如“未来三个月是否适合换岗”。<br />
+              3) 默念问题三遍后，再开始掷铜钱。<br />
+              4) 得卦后先看建议，不急于求“绝对答案”。
+            </div>
+            <button id="ritual-confirm-btn" class="ghost-btn">已静心，开始起卦</button>
+          </div>
+          <div class="hud-head">
+            <h1>易经求卦</h1>
+            <div id="status">当前：第 1 爻</div>
+          </div>
+          <div class="scene-row">
+            <label for="scene-select">场景</label>
+            <select id="scene-select">
+              <option value="career">事业</option>
+              <option value="relationship">感情</option>
+              <option value="study">学业</option>
+              <option value="finance">财务</option>
+            </select>
+          </div>
+          <div class="buttons">
+            <button id="toss-btn">掷一爻</button>
+            <button id="reset-btn">重置</button>
+          </div>
+          <div id="hex-name" class="hex-name">完成六爻后显示：本卦 / 变卦</div>
+          <div id="result" class="result">六爻完成后将以弹窗展示完整解卦结果。</div>
+          <div class="history-panel">
+            <div class="history-title">最近5次</div>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modal-title">解卦结果</h2>
+          <button id="close-modal-btn" class="ghost-btn">关闭</button>
+        </div>
+        <div id="modal-hex-title" class="modal-hex-title"></div>
+        <div id="modal-result" class="modal-result"></div>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
